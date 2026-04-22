@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    image: zhenzhi_bot:local
+    container_name: zhenzhi_bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:///./data/zhenzhi.db
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
